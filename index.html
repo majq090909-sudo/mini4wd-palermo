@@ -113,10 +113,10 @@ const CATS=["TMEC","EXPERT","OPEN"],LABELS={TMEC:"T-MEC",EXPERT:"EXPERT",OPEN:"O
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}
 if(!state.meta)state.meta={trackLength:"",roundCount:4};
 if(!state.meta.roundCounts)state.meta.roundCounts={TMEC:Number(state.meta.roundCount)||4,EXPERT:Number(state.meta.roundCount)||4,OPEN:Number(state.meta.roundCount)||4};
-const CHAMP_BASE_INITIAL={TMEC:{'SHAMAN KING':87,'TORETTO':72,'MAVERICK':58,'PROFESSORE':55,'EMANUELE':42,'CASTI':37,'GABRIELINO':28,'BLACK WOLF':26,'MARK EAGLE':12},EXPERT:{'IVANU':83,'LUCA':53,'TORETTO':44,'MARTINI MC FLY':36,'VICLOX':32,'MAX THE DOC':29,'GIAMPY TK':28,'EVO9':20,'DRAKE':18,'LUPIN':18,'NIKO 07':15,'MATT':12,'REDLINE91':8,'GABE':6,'BUTCHER':4,'EMANUELE':1,'SR72':1,'DAVIDE CHIA':0,'GAETANO':0,'IL CANTASTORIE DI PALERMO':0,'BISCOTTINO':0,'MARCO FIN':0,'MEZZA':0,'VINCENZO FERRARO':0},OPEN:{'FULMIX BLIZZARD':93,'MARTINI MC FLY':63,'GIAMPY TK':55,'SR72':36,'IVANU':33,'INGEGNERE':28,'MAX THE DOC':27,'MARCO FIN':20,'FULMIX SAKURA BOLT':17,'TORETTO':16,'BISCOTTINO':15,'ORAZIO':12,'LUCA':4}}
+const CHAMP_BASE_INITIAL={TMEC:{'SHAMAN KING':87,'TORETTO':72,'MAVERICK':58,'PROFESSORE':55,'EMANUELE':42,'CASTI':37,'GABRIELINO':28,'BLACK WOLF':26,'MARK EAGLE':12},EXPERT:{'IVANU':83,'LUCA':53,'TORETTO':44,'MARTINI MC FLY':36,'VICLOX':32,'MAX THE DOC':29,'BISCOTTINO':25,'GIAMPY TK':28,'EVO9':20,'DRAKE':18,'LUPIN':18,'NIKO 07':15,'MATT':12,'REDLINE91':8,'GABE':6,'BUTCHER':4,'EMANUELE':1,'SR72':1,'DAVIDE CHIA':0,'GAETANO':0,'IL CANTASTORIE DI PALERMO':0,'MARCO FIN':0,'MEZZA':0,'VINCENZO FERRARO':0},OPEN:{'FULMIX BLIZZARD':93,'MARTINI MC FLY':63,'GIAMPY TK':55,'SR72':36,'IVANU':35,'INGEGNERE':28,'MAX THE DOC':27,'MARCO FIN':20,'FULMIX SAKURA BOLT':18,'TORETTO':16,'BISCOTTINO':15,'ORAZIO':12,'LUCA':4}}
 if(!state.meta.champBase)state.meta.champBase=JSON.parse(JSON.stringify(CHAMP_BASE_INITIAL));
 // Migrazione Gara 4: i totali iniziali includono già tutti i punti e bonus della gara.
-if(Number(state.meta.champBaseVersion||0)<9){
+if(Number(state.meta.champBaseVersion||0)<10){
   state.meta.champBase=JSON.parse(JSON.stringify(CHAMP_BASE_INITIAL));
   state.meta.champArchived={TMEC:true,EXPERT:true,OPEN:true};
   if(state.TMEC){
@@ -124,7 +124,7 @@ if(Number(state.meta.champBaseVersion||0)<9){
     state.TMEC.noChamp["NIKO07"]=true;
     state.TMEC.noChamp["NIKO 07"]=true;
   }
-  state.meta.champBaseVersion=9;
+  state.meta.champBaseVersion=10;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
 }
 if(!state.meta.champArchived)state.meta.champArchived={TMEC:false,EXPERT:false,OPEN:false};
